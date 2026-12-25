@@ -15,19 +15,27 @@ let package = Package(
         .library(name: "ISO 13616-1", targets: ["ISO 13616-1"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso-13616", branch: "main")
+        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-13616", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-3166-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-7064", branch: "main"),
     ],
     targets: [
         .target(
             name: "ISO 13616-1",
             dependencies: [
-                .product(name: "ISO 13616", package: "iso-13616")
+                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO 13616", package: "iso-13616"),
+                .product(name: "ISO 3166-1", package: "iso-3166-1"),
+                .product(name: "ISO 7064", package: "iso-7064"),
             ]
         ),
         .testTarget(
             name: "ISO 13616-1 Tests",
             dependencies: [
-                .target(name: "ISO 13616-1")
+                .target(name: "ISO 13616-1"),
+                .product(name: "ISO 13616", package: "iso-13616"),
+                .product(name: "ISO 3166-1", package: "iso-3166-1"),
             ]
         ),
     ],

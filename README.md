@@ -22,3 +22,13 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### ISO_13616_1
+
+- `ISO.13616.1` (enum)
+- `ISO.13616.1.IBAN` (struct)
+- `ISO.13616.1.IBAN.Country` (enum)
+- `ISO.13616.1.IBAN.Country.Error` (enum)
+- `ISO.13616.1.IBAN.Error` (enum)
