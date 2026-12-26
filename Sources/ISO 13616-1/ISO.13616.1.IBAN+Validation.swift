@@ -1,3 +1,4 @@
+import Cardinal
 import ISO_13616
 import ISO_7064
 
@@ -14,7 +15,7 @@ extension ISO.`13616`.`1`.IBAN {
         guard let structure = ISO.`13616`.Registry.bban[country] else {
             throw .unregisteredCountry(country)
         }
-        let length = 4 + ISO.`13616`.Registry.length(of: structure)
+        let length = 4 + Int(clamping: ISO.`13616`.Registry.length(of: structure))
         guard value.utf8.count == length else {
             throw .invalidLength(country: country, expected: length, found: value.utf8.count)
         }
