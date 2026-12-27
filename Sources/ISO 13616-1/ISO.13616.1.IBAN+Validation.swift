@@ -15,7 +15,7 @@ extension ISO.`13616`.`1`.IBAN {
         guard let structure = ISO.`13616`.Registry.bban[country] else {
             throw .unregisteredCountry(country)
         }
-        let length = 4 + Int(clamping: ISO.`13616`.Registry.length(of: structure))
+        let length = 4 + Int(clamping: structure.length)
         guard value.utf8.count == length else {
             throw .invalidLength(country: country, expected: length, found: value.utf8.count)
         }
@@ -23,7 +23,7 @@ extension ISO.`13616`.`1`.IBAN {
         guard let digits = Int(check), (2...98).contains(digits) else {
             throw .invalidCheckDigits(String(check))
         }
-        guard ISO.`13616`.Registry.matches(value.dropFirst(4), structure) else {
+        guard structure.matches(value.dropFirst(4)) else {
             throw .invalidStructure
         }
         guard ISO.`7064`.MOD_97_10.isValid(value.dropFirst(4) + value.prefix(4)) else {
