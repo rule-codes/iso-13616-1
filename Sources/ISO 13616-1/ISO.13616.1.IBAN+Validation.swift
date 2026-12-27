@@ -15,7 +15,7 @@ extension ISO.`13616`.`1`.IBAN {
         guard let structure = ISO.`13616`.Registry.bban[country] else {
             throw .unregisteredCountry(country)
         }
-        let length = 4 + Int(clamping: structure.length)
+        let length = Int(clamping: structure.length.add.saturating(4))
         guard value.utf8.count == length else {
             throw .invalidLength(country: country, expected: length, found: value.utf8.count)
         }
