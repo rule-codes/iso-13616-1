@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-13616", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-3166-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-7064", branch: "main"),
@@ -26,7 +26,7 @@ let package = Package(
             name: "ISO 13616-1",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "ISO", package: "iso"),
+                .product(name: "ISO", package: "iso-publications"),
                 .product(name: "ISO 13616", package: "iso-13616"),
                 .product(name: "ISO 3166-1", package: "iso-3166-1"),
                 .product(name: "ISO 7064", package: "iso-7064"),
